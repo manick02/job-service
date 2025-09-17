@@ -1,3 +1,63 @@
+openapi: 3.0.0
+info:
+  title: Job Service API
+  version: v1
+  description: API for managing jobs
+
+servers:
+  - url: /api/v1
+
+paths:
+  /jobs:
+    get:
+      summary: List all jobs
+      operationId: listJobs
+      responses:
+        '200':
+          description: A list of jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Job'
+    post:
+      summary: Create a new job
+      operationId: createJob
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Job'
+      responses:
+        '201':
+          description: Job created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+
+  /jobs/{jobId}:
+    get:
+      summary: Get a job by ID
+      operationId: getJob
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Job details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '404':
+          description: Job not found
+
 components:
   schemas:
     Job:
@@ -33,5 +93,3 @@ components:
           description: Time when job is scheduled to be executed next
       required:
         - name
-        - type
-        - artifactUrl
